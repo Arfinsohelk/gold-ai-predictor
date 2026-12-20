@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <title>Gold AI Predictor — Educational Dashboard</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root{--bg:#0e1015;--panel:#171a22;--panel2:#202430;--text:#f3f4f6;--muted:#a5adbd;--gold:#e5b84b;--line:#2b303d;--green:#43c59e;--red:#f07178}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+    .wrap{max-width:1100px;margin:auto;padding:18px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    .brand{display:flex;align-items:center;gap:11px}
+    .logo{width:42px;height:42px;border-radius:13px;background:#3a2d13;color:var(--gold);display:grid;place-items:center;font-size:22px}
+    h1{font-size:20px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+    button,select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
+    .notice{border:1px solid #665323;background:#2b2414;color:#f5dfaa;border-radius:12px;padding:12px;margin:14px 0;font-size:13px;line-height:1.5}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}
+    .label{color:var(--muted);font-size:12px}.value{font-size:21px;font-weight:700;margin-top:7px}.small{font-size:12px;color:var(--muted);margin-top:5px}
+    .section-title{font-size:16px;margin:0 0 12px}
+    .chartbox{height:490px;overflow:hidden;border-radius:12px;background:#10131a}
+    .tv-widget{height:100%;width:100%}
+    .two{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+    .list{display:grid;gap:10px}.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 0}.row:last-child{border:0}
+    .tag{font-size:11px;border:1px solid var(--line);padding:3px 8px;border-radius:20px;color:var(--muted)}
+    .foot{color:var(--muted);font-size:12px;line-height:1.6;margin:20px 2px}
+    .lang{white-space:nowrap}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.chartbox{height:420px}.wrap{padding:12px}h1{font-size:17px}}
+    @media(max-width:380px){.value{font-size:18px}.logo{width:36px;height:36px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">Au</div>
+      <div>
+        <h1>GOLD AI PREDICTOR</h1>
+        <div class="sub" id="subtitle">শিক্ষামূলক গোল্ড মার্কেট বিশ্লেষণ</div>
+      </div>
+    </div>
+    <button class="lang" id="langBtn" type="button">English</button>
+  </header>
+
+  <div class="notice" id="notice">
+    ⚠️ এটি শিক্ষামূলক প্রোটোটাইপ। চার্টের তথ্য তৃতীয় পক্ষের TradingView উইজেট থেকে আসে।
+    এখানে কোনো AI পূর্বাভাস, নিশ্চিত Buy/Sell সংকেত বা ৯৯% নির্ভুলতার দাবি নেই।
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="label" id="l1">ইন্সট্রুমেন্ট</div><div class="value">XAU/USD</div><div class="small">Gold / US Dollar</div></div>
+    <div class="card"><div class="label" id="l2">ডেটা উৎস</div><div class="value" style="font-size:17px">TradingView</div><div class="small" id="s2">চার্ট উইজেট</div></div>
+    <div class="card"><div class="label" id="l3">AI অবস্থা</div><div class="value" style="font-size:17px" id="aiStatus">সংযুক্ত নয়</div><div class="small" id="s3">AI মডেল এখনো তৈরি হয়নি</div></div>
+    <div class="card"><div class="label" id="l4">প্রকল্প সংস্করণ</div><div class="value">0.1.0</div><div class="small">Starter prototype</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <h2 class="section-title" id="chartTitle">লাইভ চার্ট — XAU/USD</h2>
+    <div class="chartbox">
+      <div class="tradingview-widget-container tv-widget">
+        <div id="tradingview_chart" style="height:100%;width:100%"></div>
+      </div>
+    </div>
+    <div class="small" id="chartNote">চার্ট দেখতে ইন্টারনেট সংযোগ প্রয়োজন। ডেটার প্রাপ্যতা ও বিলম্ব TradingView/ডেটা প্রদানকারীর ওপর নির্ভরশীল।</div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h2 class="section-title" id="planTitle">বিশ্লেষণ মডিউল — নির্মাণের পরিকল্পনা</h2>
+      <div class="list" id="modules">
+        <div class="row"><span>Technical Indicators</span><span class="tag">পরবর্তী ধাপ</span></div>
+        <div class="row"><span>Economic Calendar & News</span><span class="tag">পরিকল্পিত</span></div>
+        <div class="row"><span>Machine Learning Models</span><span class="tag">পরিকল্পিত</span></div>
+        <div class="row"><span>Historical Backtesting</span><span class="tag">পরিকল্পিত</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="section-title" id="rulesTitle">বিশ্লেষণের নিয়ম</h2>
+      <div class="list">
+        <div class="row"><span id="r1">একাধিক টাইমফ্রেম তুলনা</span><span class="tag">M5–D1</span></div>
+        <div class="row"><span id="r2">ভবিষ্যৎ তথ্য দিয়ে পরীক্ষা নয়</span><span class="tag">No leakage</span></div>
+        <div class="row"><span id="r3">সঠিকতা ব্যাকটেস্টে যাচাই</span><span class="tag">Out-of-sample</span></div>
+        <div class="row"><span id="r4">অনিশ্চয়তা স্পষ্টভাবে দেখানো</span><span class="tag">Required</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot" id="footer">
+    পরবর্তী ধাপ: নিরাপদ মার্কেট-ডেটা API যুক্ত করা, তারপর RSI/MACD/EMA হিসাব ও ঐতিহাসিক ব্যাকটেস্ট তৈরি।
+    এই প্রোটোটাইপ কোনো আর্থিক পরামর্শ নয়।
+  </div>
+</div>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+  function loadChart(){
+    if (!window.TradingView) {
+      document.getElementById('tradingview_chart').innerHTML =
+        '<div style="padding:20px;color:#a5adbd">চার্ট লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার খুলুন।</div>';
+      return;
+    }
+    new TradingView.widget({
+      autosize:true,
+      symbol:"OANDA:XAUUSD",
+      interval:"60",
+      timezone:"Asia/Dhaka",
+      theme:"dark",
+      style:"1",
+      locale:"en",
+      enable_publishing:false,
+      allow_symbol_change:true,
+      hide_top_toolbar:false,
+      hide_legend:false,
+      save_image:false,
+      container_id:"tradingview_chart"
+    });
+  }
+  loadChart();
+
+  const translations = {
+    bn:{
+      subtitle:"শিক্ষামূলক গোল্ড মার্কেট বিশ্লেষণ",
+      notice:"⚠️ এটি শিক্ষামূলক প্রোটোটাইপ। চার্টের তথ্য তৃতীয় পক্ষের TradingView উইজেট থেকে আসে। এখানে কোনো AI পূর্বাভাস, নিশ্চিত Buy/Sell সংকেত বা ৯৯% নির্ভুলতার দাবি নেই।",
+      labels:["ইন্সট্রুমেন্ট","ডেটা উৎস","AI অবস্থা","প্রকল্প সংস্করণ"],
+      s2:"চার্ট উইজেট",ai:"সংযুক্ত নয়",s3:"AI মডেল এখনো তৈরি হয়নি",
+      chart:"লাইভ চার্ট — XAU/USD",
+      chartNote:"চার্ট দেখতে ইন্টারনেট সংযোগ প্রয়োজন। ডেটার প্রাপ্যতা ও বিলম্ব TradingView/ডেটা প্রদানকারীর ওপর নির্ভরশীল।",
+      plan:"বিশ্লেষণ মডিউল — নির্মাণের পরিকল্পনা",rules:"বিশ্লেষণের নিয়ম",
+      footer:"পরবর্তী ধাপ: নিরাপদ মার্কেট-ডেটা API যুক্ত করা, তারপর RSI/MACD/EMA হিসাব ও ঐতিহাসিক ব্যাকটেস্ট তৈরি। এই প্রোটোটাইপ কোনো আর্থিক পরামর্শ নয়।",
+      rulesList:["একাধিক টাইমফ্রেম তুলনা","ভবিষ্যৎ তথ্য দিয়ে পরীক্ষা নয়","সঠিকতা ব্যাকটেস্টে যাচাই","অনিশ্চয়তা স্পষ্টভাবে দেখানো"],
+      modules:[["Technical Indicators","পরবর্তী ধাপ"],["Economic Calendar & News","পরিকল্পিত"],["Machine Learning Models","পরিকল্পিত"],["Historical Backtesting","পরিকল্পিত"]]
+    },
+    en:{
+      subtitle:"Educational Gold Market Analysis",
+      notice:"⚠️ Educational prototype only. Chart data is provided by a third-party TradingView widget. No AI forecast, guaranteed Buy/Sell signal, or 99% accuracy claim is made.",
+      labels:["Instrument","Data source","AI status","Project version"],
+      s2:"Chart widget",ai:"Not connected",s3:"AI model is not built yet",
+      chart:"Live Chart — XAU/USD",
+      chartNote:"An internet connection is required. Data availability and delay depend on TradingView/data providers.",
+      plan:"Analysis Modules — Roadmap",rules:"Analysis Principles",
+      footer:"Next: connect a suitable market-data API, then implement RSI/MACD/EMA calculations and historical backtesting. This prototype is not financial advice.",
+      rulesList:["Compare multiple timeframes","No future-data leakage","Validate with backtesting","Display uncertainty clearly"],
+      modules:[["Technical Indicators","Next step"],["Economic Calendar & News","Planned"],["Machine Learning Models","Planned"],["Historical Backtesting","Planned"]]
+    }
+  };
+  let currentLang="bn";
+  document.getElementById("langBtn").addEventListener("click",()=>{
+    currentLang=currentLang==="bn"?"en":"bn";
+    const t=translations[currentLang];
+    document.documentElement.lang=currentLang;
+    document.getElementById("subtitle").textContent=t.subtitle;
+    document.getElementById("notice").textContent=t.notice;
+    ["l1","l2","l3","l4"].forEach((id,i)=>document.getElementById(id).textContent=t.labels[i]);
+    document.getElementById("s2").textContent=t.s2;
+    document.getElementById("aiStatus").textContent=t.ai;
+    document.getElementById("s3").textContent=t.s3;
+    document.getElementById("chartTitle").textContent=t.chart;
+    document.getElementById("chartNote").textContent=t.chartNote;
+    document.getElementById("planTitle").textContent=t.plan;
+    document.getElementById("rulesTitle").textContent=t.rules;
+    ["r1","r2","r3","r4"].forEach((id,i)=>document.getElementById(id).textContent=t.rulesList[i]);
+    document.getElementById("footer").textContent=t.footer;
+    document.getElementById("modules").innerHTML=t.modules.map(x=>`<div class="row"><span>${x[0]}</span><span class="tag">${x[1]}</span></div>`).join("");
+    document.getElementById("langBtn").textContent=currentLang==="bn"?"English":"বাংলা";
+  });
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  }
+</script>
+</body>
+</html>
