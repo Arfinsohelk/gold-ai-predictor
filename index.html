@@ -202,24 +202,29 @@ async function loadData(){
  document.getElementById("updated").textContent=english?"Connecting to market data source...":"মার্কেট ডেটার সাথে সংযোগ করা হচ্ছে...";
 
  try{
-  const url="https://query1.finance.yahoo.com/v8/finance/chart/XAUUSD=X?range=3mo&interval=1h";
-  const response=await fetch(url,{cache:"no-store"});
-  if(!response.ok)throw new Error("HTTP "+response.status);
+  
+const url="https://xaus.com/api/v1/chart?symbol=xau&range=3mo&interval=1h";
+const response=await fetch(url,{cache:"no-store"});
+if(!response.ok)throw new Error("HTTP "+response.status);
 
-  const json=await response.json();
-  const result=json.chart.result?.[0];
-  if(!result)throw new Error("No market data");
+const json=await response.json();
+const points=json.points;
+if(!Array.isArray(points)||!points.length)throw new Error("No market data");
 
-  const q=result.indicators.quote[0];
-  const close=[],high=[],low=[],times=[];
-  for(let i=0;i<q.close.length;i++){
-   if(q.close[i]!=null&&q.high[i]!=null&&q.low[i]!=null){
-    close.push(q.close[i]);
-    high.push(q.high[i]);
-    low.push(q.low[i]);
-    times.push(result.timestamp[i]);
-   }
+const close=[],high=[],low=[],times=[];
+
+for(let i=0;i<points.length;i++){
+  const p=points[i];
+  if(Number.isFinite(Number(p.c))&&
+     Number.isFinite(Number(p.h))&&
+     Number.isFinite(Number(p.l))){
+    close.push(Number(p.c));
+    high.push(Number(p.h));
+    low.push(Number(p.l));
+    times.push(p.t);
   }
+}
+
 
   if(close.length<200)throw new Error("Insufficient data for EMA 200");
 
