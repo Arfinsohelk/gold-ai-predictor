@@ -248,8 +248,12 @@ for(let i=0;i<points.length;i++){
   document.getElementById("ema").textContent=fmt(a20)+" / "+fmt(a50);
   document.getElementById("ema200").textContent=fmt(a200);
   document.getElementById("atr").textContent=fmt(at);
-  document.getElementById("updated").textContent=(english?"Last candle: ":"সর্বশেষ ক্যান্ডেল: ")+new Date(times[i]*1000).toLocaleString();
-
+  
+document.getElementById("updated").textContent=
+(english?"Last candle: ":"সর্বশেষ ক্যান্ডেল: ")+
+new Date(times[i]*1000).toLocaleString()+
+(english?" | Last fetched: ":" | ডেটা আনা হয়েছে: ")+
+new Date().toLocaleString();
   setStatus("rsiStatus",rv>70?(english?"Overbought":"অতিরিক্ত ক্রয়"):rv<30?(english?"Oversold":"অতিরিক্ত বিক্রয়"):(english?"Neutral zone":"স্বাভাবিক অঞ্চল"),rv>70?"bad":rv<30?"good":"neutral");
   setStatus("macdStatus",m>sg?(english?"Bullish momentum":"ঊর্ধ্বমুখী গতি"):(english?"Bearish momentum":"নিম্নমুখী গতি"),m>sg?"good":"bad");
   setStatus("emaStatus",a20>a50?(english?"EMA20 above EMA50":"EMA20, EMA50-এর উপরে"):(english?"EMA20 below EMA50":"EMA20, EMA50-এর নিচে"),a20>a50?"good":"bad");
