@@ -1,28 +1,288 @@
-<!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111318"><title>Gold AI Predictor v0.2</title><link rel="manifest" href="manifest.json">
+
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101318">
+<title>Gold AI Predictor v0.2</title>
 <style>
-:root{--bg:#0e1015;--panel:#171a22;--muted:#a5adbd;--gold:#e5b84b;--line:#2b303d;--amber:#d9a441}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f4f6;font:15px system-ui,sans-serif}.wrap{max-width:1000px;margin:auto;padding:14px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.brand{display:flex;gap:10px;align-items:center}.logo{background:#3a2d13;color:var(--gold);padding:12px;border-radius:12px;font-weight:bold}h1{font-size:19px;margin:0}.muted,.small{color:var(--muted);font-size:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.notice{background:#2b2414;border:1px solid #665323;color:#f5dfaa;padding:12px;border-radius:12px;line-height:1.5;font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px}.value{font-size:19px;font-weight:bold;margin-top:7px}.chart{height:420px}.section{font-size:16px;margin:0 0 10px}.indicators{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.indicator{background:#202430;border:1px solid var(--line);border-radius:12px;padding:12px}.status{color:var(--amber);font-size:13px;margin:8px 0}.desc{font-size:12px;color:var(--muted);line-height:1.5}button{background:#202430;color:white;border:1px solid var(--line);padding:9px 12px;border-radius:10px}@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.indicators{grid-template-columns:1fr}.chart{height:390px}}
-</style></head><body><div class="wrap">
-<header><div class="brand"><div class="logo">Au</div><div><h1>GOLD AI PREDICTOR</h1><div class="muted" id="sub">শিক্ষামূলক গোল্ড মার্কেট বিশ্লেষণ · v0.2</div></div></div><button id="lang">English</button></header>
-<div class="notice" id="notice">⚠️ শিক্ষামূলক প্রোটোটাইপ। চার্ট ও টেকনিক্যাল রেটিং TradingView থেকে আসে। আমাদের নিজস্ব AI পূর্বাভাস এখনো চালু নয়। ৯৯% নির্ভুলতা বা নিশ্চিত Buy/Sell সংকেতের দাবি নেই।</div>
-<div class="grid">
-<div class="metric"><div class="muted" id="m1">ইন্সট্রুমেন্ট</div><div class="value">XAU/USD</div><div class="small">Gold / US Dollar</div></div>
-<div class="metric"><div class="muted" id="m2">চার্ট উৎস</div><div class="value">TradingView</div><div class="small">Third-party widget</div></div>
-<div class="metric"><div class="muted" id="m3">নিজস্ব AI</div><div class="value" id="ai">এখনো তৈরি হয়নি</div><div class="small">ডেটা ইঞ্জিন পরবর্তী ধাপ</div></div>
-<div class="metric"><div class="muted" id="m4">সংস্করণ</div><div class="value">0.2.0</div><div class="small">Technical dashboard</div></div></div>
-<div class="card"><h2 class="section" id="chartTitle">লাইভ চার্ট — XAU/USD</h2><div class="chart" id="tvchart"></div><div class="small" id="chartNote">চার্ট দেখতে ইন্টারনেট প্রয়োজন।</div></div>
-<div class="card"><h2 class="section" id="techTitle">Technical Analysis Dashboard</h2><div class="small" id="techNote">নিচের টেকনিক্যাল সারাংশ TradingView-এর এমবেডেড উইজেট; এটি আমাদের নিজস্ব গণনা নয়।</div>
-<div style="height:340px;margin-top:12px"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/XAUUSD/technicals/" target="_blank" rel="noopener">XAUUSD technical analysis</a> by TradingView</div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>{"interval":"1h","width":"100%","isTransparent":true,"height":"100%","symbol":"OANDA:XAUUSD","showIntervalTabs":true,"displayMode":"multiple","locale":"en","colorTheme":"dark"}</script></div></div></div>
-<div class="card"><h2 class="section" id="learnTitle">ইন্ডিকেটর শেখার প্যানেল</h2><div class="indicators">
-<div class="indicator"><b>RSI</b><div class="status" id="s1">ডেটা সংযুক্ত নয়</div><div class="desc" id="d1">RSI 70-এর ওপরে overbought এবং 30-এর নিচে oversold হিসেবে পর্যবেক্ষণ করা হয়। একা এটি দিক নিশ্চিত করে না।</div></div>
-<div class="indicator"><b>MACD</b><div class="status" id="s2">ডেটা সংযুক্ত নয়</div><div class="desc" id="d2">MACD ও signal line-এর সম্পর্ক এবং histogram momentum বুঝতে সাহায্য করে।</div></div>
-<div class="indicator"><b>EMA 20 / 50 / 200</b><div class="status" id="s3">ডেটা সংযুক্ত নয়</div><div class="desc" id="d3">EMA সাম্প্রতিক দামের পরিবর্তনে বেশি গুরুত্ব দেয়। বিভিন্ন EMA ট্রেন্ড পর্যবেক্ষণে ব্যবহৃত হয়।</div></div></div>
-<div class="small" id="disclaimer" style="margin-top:12px">এই কার্ডগুলো শিক্ষামূলক ব্যাখ্যা দেখায়; এখনো RSI/MACD/EMA মান গণনা করছে না।</div></div>
-<div class="card"><h2 class="section" id="rules">ডেটা ও যাচাইয়ের নিয়ম</h2><div class="small" id="ruletext">একাধিক টাইমফ্রেম • ঐতিহাসিক ব্যাকটেস্ট • ভবিষ্যৎ তথ্য ফাঁস রোধ • অনিশ্চয়তা প্রকাশ</div></div>
-<div class="small" id="footer">পরবর্তী ধাপ: উপযুক্ত মার্কেট-ডেটা উৎস ও ব্যাকএন্ড যুক্ত করে OHLC ডেটা সংগ্রহ, তারপর নিজস্বভাবে RSI/MACD/EMA গণনা। এটি আর্থিক পরামর্শ নয়।</div>
+*{box-sizing:border-box}
+body{margin:0;background:#0e1015;color:#f3f4f6;font-family:Arial,"Noto Sans Bengali",sans-serif;padding:16px}
+.wrap{max-width:850px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
+h1{font-size:22px;margin:0}
+.sub,.muted{color:#a5adbd;font-size:13px}
+button{background:#252b38;color:white;border:1px solid #41495a;padding:11px 16px;border-radius:9px}
+.card{background:#171b24;border:1px solid #303746;border-radius:14px;padding:17px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.value{font-size:23px;font-weight:bold;margin-top:10px;overflow-wrap:anywhere}
+.status{font-weight:bold;margin-top:8px}
+.good{color:#36d399}.bad{color:#fb7185}.neutral{color:#fbbf24}
+h2{font-size:17px;margin:0 0 13px}
+.notice{background:#302817;border:1px solid #806b32;color:#f8e7a8;padding:14px;border-radius:12px;line-height:1.7}
+small{color:#a5adbd;line-height:1.7}
+@media(max-width:400px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div>
+<h1>🟡 GOLD AI PREDICTOR</h1>
+<div class="sub" id="subtitle">শিক্ষামূলক গোল্ড মার্কেট বিশ্লেষণ</div>
 </div>
-<script src="https://s3.tradingview.com/tv.js"></script><script>
-if(window.TradingView){new TradingView.widget({autosize:true,symbol:"OANDA:XAUUSD",interval:"60",timezone:"Asia/Dhaka",theme:"dark",style:"1",locale:"en",enable_publishing:false,allow_symbol_change:true,container_id:"tvchart"});}else{document.getElementById("tvchart").textContent="Internet connection required."}
-let en=false;document.getElementById("lang").onclick=()=>{en=!en;document.documentElement.lang=en?"en":"bn";let t=en?["Educational Gold Market Analysis · v0.2","⚠️ Educational prototype. Chart and technical ratings come from TradingView. Our own AI forecast is not active. No 99% accuracy or guaranteed Buy/Sell signal is claimed.","Instrument","Chart source","Our AI","Not built yet","Version","Live Chart — XAU/USD","Internet is required for the chart.","Technical Analysis Dashboard","The technical summary is an embedded TradingView widget, not our own calculation.","Indicator Learning Panel","Data not connected","RSI above 70 is often watched as overbought and below 30 as oversold. It does not confirm direction alone.","The MACD/signal-line relationship and histogram can help describe momentum.","EMA gives more weight to recent prices. EMA positions are used to observe trends.","These cards are educational only; no RSI/MACD/EMA values are calculated yet.","Data & Validation Rules","Compare timeframes • Historical backtesting • Prevent future-data leakage • Show uncertainty","Next: connect a market-data source and backend, collect OHLC data, then calculate RSI/MACD/EMA ourselves. Not financial advice."]:["শিক্ষামূলক গোল্ড মার্কেট বিশ্লেষণ · v0.2","⚠️ শিক্ষামূলক প্রোটোটাইপ। চার্ট ও টেকনিক্যাল রেটিং TradingView থেকে আসে। আমাদের নিজস্ব AI পূর্বাভাস এখনো চালু নয়। ৯৯% নির্ভুলতা বা নিশ্চিত Buy/Sell সংকেতের দাবি নেই।","ইন্সট্রুমেন্ট","চার্ট উৎস","নিজস্ব AI","এখনো তৈরি হয়নি","সংস্করণ","লাইভ চার্ট — XAU/USD","চার্ট দেখতে ইন্টারনেট প্রয়োজন।","টেকনিক্যাল অ্যানালাইসিস ড্যাশবোর্ড","নিচের টেকনিক্যাল সারাংশ TradingView-এর এমবেডেড উইজেট; এটি আমাদের নিজস্ব গণনা নয়।","ইন্ডিকেটর শেখার প্যানেল","ডেটা সংযুক্ত নয়","RSI 70-এর ওপরে overbought এবং 30-এর নিচে oversold হিসেবে পর্যবেক্ষণ করা হয়। একা এটি দিক নিশ্চিত করে না।","MACD ও signal line-এর সম্পর্ক এবং histogram momentum বুঝতে সাহায্য করে।","EMA সাম্প্রতিক দামের পরিবর্তনে বেশি গুরুত্ব দেয়। বিভিন্ন EMA ট্রেন্ড পর্যবেক্ষণে ব্যবহৃত হয়।","এই কার্ডগুলো শিক্ষামূলক ব্যাখ্যা দেখায়; এখনো RSI/MACD/EMA মান গণনা করছে না।","ডেটা ও যাচাইয়ের নিয়ম","একাধিক টাইমফ্রেম • ঐতিহাসিক ব্যাকটেস্ট • ভবিষ্যৎ তথ্য ফাঁস রোধ • অনিশ্চয়তা প্রকাশ","পরবর্তী ধাপ: উপযুক্ত মার্কেট-ডেটা উৎস ও ব্যাকএন্ড যুক্ত করে OHLC ডেটা সংগ্রহ, তারপর নিজস্বভাবে RSI/MACD/EMA গণনা। এটি আর্থিক পরামর্শ নয়।"];["sub","notice","m1","m2","m3","ai","m4","chartTitle","chartNote","techTitle","techNote","learnTitle","s1","d1","d2","d3","disclaimer","rules","ruletext","footer"].forEach((id,i)=>document.getElementById(id).textContent=t[i]);document.getElementById("lang").textContent=en?"বাংলা":"English"};
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script></body></html>
+<button id="langBtn" onclick="toggleLang()">English</button>
+</header>
+
+<div class="notice" id="notice">
+এটি শিক্ষামূলক মার্কেট অ্যানালাইসিস টুল। কোনো নিশ্চিত ভবিষ্যদ্বাণী বা Buy/Sell পরামর্শ নয়।
+</div>
+
+<div class="card">
+<div class="muted" id="priceLabel">সর্বশেষ গোল্ড মূল্য (USD/oz)</div>
+<div class="value" id="price">ডেটার অপেক্ষায়...</div>
+<small id="updated">ডেটা সংগ্রহ করা হচ্ছে</small>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="muted">RSI (14)</div>
+<div class="value" id="rsi">--</div>
+<div class="status neutral" id="rsiStatus">অপেক্ষমাণ</div>
+</div>
+<div class="card">
+<div class="muted">MACD (12,26,9)</div>
+<div class="value" id="macd">--</div>
+<div class="status neutral" id="macdStatus">অপেক্ষমাণ</div>
+</div>
+<div class="card">
+<div class="muted">EMA 20 / 50</div>
+<div class="value" id="ema">--</div>
+<div class="status neutral" id="emaStatus">অপেক্ষমাণ</div>
+</div>
+<div class="card">
+<div class="muted">EMA 200</div>
+<div class="value" id="ema200">--</div>
+<div class="status neutral" id="trend">অপেক্ষমাণ</div>
+</div>
+<div class="card">
+<div class="muted">ATR (14)</div>
+<div class="value" id="atr">--</div>
+<div class="status neutral" id="atrStatus">অপেক্ষমাণ</div>
+</div>
+<div class="card">
+<div class="muted" id="scoreLabel">টেকনিক্যাল স্কোর</div>
+<div class="value" id="score">--</div>
+<div class="status neutral" id="direction">অপেক্ষমাণ</div>
+</div>
+</div>
+
+<div class="card">
+<h2 id="levelsTitle">Support ও Resistance</h2>
+<div>Support: <b id="support">--</b></div>
+<br>
+<div>Resistance: <b id="resistance">--</b></div>
+</div>
+
+<div class="card">
+<h2 id="analysisTitle">মার্কেট বিশ্লেষণ</h2>
+<p id="analysis">প্রকৃত ডেটার অপেক্ষায়...</p>
+<small id="method">বিশ্লেষণ: ১ ঘণ্টার OHLC ডেটা।</small>
+</div>
+
+<div class="card">
+<button onclick="loadData()" id="refresh" style="width:100%">ডেটা রিফ্রেশ করুন</button>
+<p class="muted" id="source">Data source: Yahoo Finance chart endpoint (XAUUSD=X)</p>
+<small id="disclaimer">ডেটা সরবরাহকারী যেকোনো সময় API সীমাবদ্ধ করতে পারে। এটি বিনিয়োগের পরামর্শ নয়।</small>
+</div>
+</div>
+
+<script>
+let english=false;
+
+function toggleLang(){
+ english=!english;
+ document.getElementById("langBtn").textContent=english?"বাংলা":"English";
+ document.getElementById("subtitle").textContent=english?"Educational Gold Market Analysis":"শিক্ষামূলক গোল্ড মার্কেট বিশ্লেষণ";
+ document.getElementById("notice").textContent=english?"Educational analysis only. No guaranteed prediction or Buy/Sell advice.":"এটি শিক্ষামূলক মার্কেট অ্যানালাইসিস টুল। কোনো নিশ্চিত ভবিষ্যদ্বাণী বা Buy/Sell পরামর্শ নয়।";
+ document.getElementById("priceLabel").textContent=english?"Latest Gold Price (USD/oz)":"সর্বশেষ গোল্ড মূল্য (USD/oz)";
+ document.getElementById("levelsTitle").textContent=english?"Support & Resistance":"Support ও Resistance";
+ document.getElementById("analysisTitle").textContent=english?"Market Analysis":"মার্কেট বিশ্লেষণ";
+ document.getElementById("refresh").textContent=english?"Refresh Data":"ডেটা রিফ্রেশ করুন";
+ if(window.lastAnalysis) showAnalysis(window.lastAnalysis);
+}
+
+function ema(data,period){
+ let out=Array(data.length).fill(null);
+ let valid=[];
+ let start=-1;
+ for(let i=0;i<data.length;i++){
+  if(data[i]!=null && Number.isFinite(data[i])) valid.push({i,v:data[i]});
+  if(valid.length===period){
+   let value=valid.reduce((s,x)=>s+x.v,0)/period;
+   start=i;
+   out[i]=value;
+   break;
+  }
+ }
+ if(start<0)return out;
+ let k=2/(period+1),prev=out[start];
+ for(let i=start+1;i<data.length;i++){
+  if(data[i]==null)continue;
+  prev=data[i]*k+prev*(1-k);
+  out[i]=prev;
+ }
+ return out;
+}
+
+function rsi(data,period=14){
+ let out=Array(data.length).fill(null);
+ if(data.length<=period)return out;
+ let gain=0,loss=0;
+ for(let i=1;i<=period;i++){
+  let d=data[i]-data[i-1];
+  gain+=Math.max(d,0);
+  loss+=Math.max(-d,0);
+ }
+ let ag=gain/period,al=loss/period;
+ out[period]=al===0?100:100-100/(1+ag/al);
+ for(let i=period+1;i<data.length;i++){
+  let d=data[i]-data[i-1];
+  ag=(ag*(period-1)+Math.max(d,0))/period;
+  al=(al*(period-1)+Math.max(-d,0))/period;
+  out[i]=al===0?100:100-100/(1+ag/al);
+ }
+ return out;
+}
+
+function atr(high,low,close,period=14){
+ let tr=close.map((c,i)=>{
+  if(i===0)return high[i]-low[i];
+  return Math.max(high[i]-low[i],Math.abs(high[i]-close[i-1]),Math.abs(low[i]-close[i-1]));
+ });
+ let out=Array(close.length).fill(null);
+ if(close.length<=period)return out;
+ let value=tr.slice(1,period+1).reduce((a,b)=>a+b,0)/period;
+ out[period]=value;
+ for(let i=period+1;i<tr.length;i++){
+  value=(value*(period-1)+tr[i])/period;
+  out[i]=value;
+ }
+ return out;
+}
+
+function setStatus(id,text,type="neutral"){
+ let el=document.getElementById(id);
+ el.textContent=text;
+ el.className="status "+type;
+}
+
+function fmt(n){
+ return Number(n).toFixed(2);
+}
+
+function showAnalysis(a){
+ let t=english;
+ document.getElementById("analysis").textContent=t?a.en:a.bn;
+ document.getElementById("direction").textContent=t?a.enDirection:a.bnDirection;
+ document.getElementById("method").textContent=t?"Analysis uses actual hourly OHLC data.":"বিশ্লেষণ: প্রকৃত ১ ঘণ্টার OHLC ডেটা।";
+ document.getElementById("refresh").textContent=t?"Refresh Data":"ডেটা রিফ্রেশ করুন";
+}
+
+async function loadData(){
+ const priceEl=document.getElementById("price");
+ priceEl.textContent=english?"Loading...":"ডেটা সংগ্রহ হচ্ছে...";
+ document.getElementById("updated").textContent=english?"Connecting to market data source...":"মার্কেট ডেটার সাথে সংযোগ করা হচ্ছে...";
+
+ try{
+  const url="https://query1.finance.yahoo.com/v8/finance/chart/XAUUSD=X?range=3mo&interval=1h";
+  const response=await fetch(url,{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+
+  const json=await response.json();
+  const result=json.chart.result?.[0];
+  if(!result)throw new Error("No market data");
+
+  const q=result.indicators.quote[0];
+  const close=[],high=[],low=[],times=[];
+  for(let i=0;i<q.close.length;i++){
+   if(q.close[i]!=null&&q.high[i]!=null&&q.low[i]!=null){
+    close.push(q.close[i]);
+    high.push(q.high[i]);
+    low.push(q.low[i]);
+    times.push(result.timestamp[i]);
+   }
+  }
+
+  if(close.length<200)throw new Error("Insufficient data for EMA 200");
+
+  const e12=ema(close,12),e26=ema(close,26);
+  const macdLine=close.map((v,i)=>e12[i]!=null&&e26[i]!=null?e12[i]-e26[i]:null);
+  const signal=ema(macdLine,9);
+  const histogram=macdLine.map((v,i)=>v!=null&&signal[i]!=null?v-signal[i]:null);
+  const r=rsi(close);
+  const e20=ema(close,20),e50=ema(close,50),e200=ema(close,200);
+  const av=atr(high,low,close);
+
+  const i=close.length-1;
+  const price=close[i],rv=r[i],m=macdLine[i],sg=signal[i];
+  const a20=e20[i],a50=e50[i],a200=e200[i],at=av[i];
+
+  if([rv,m,sg,a20,a50,a200,at].some(x=>x==null||!Number.isFinite(x)))throw new Error("Indicators unavailable");
+
+  document.getElementById("price").textContent="$"+fmt(price);
+  document.getElementById("rsi").textContent=fmt(rv);
+  document.getElementById("macd").textContent=fmt(m);
+  document.getElementById("ema").textContent=fmt(a20)+" / "+fmt(a50);
+  document.getElementById("ema200").textContent=fmt(a200);
+  document.getElementById("atr").textContent=fmt(at);
+  document.getElementById("updated").textContent=(english?"Last candle: ":"সর্বশেষ ক্যান্ডেল: ")+new Date(times[i]*1000).toLocaleString();
+
+  setStatus("rsiStatus",rv>70?(english?"Overbought":"অতিরিক্ত ক্রয়"):rv<30?(english?"Oversold":"অতিরিক্ত বিক্রয়"):(english?"Neutral zone":"স্বাভাবিক অঞ্চল"),rv>70?"bad":rv<30?"good":"neutral");
+  setStatus("macdStatus",m>sg?(english?"Bullish momentum":"ঊর্ধ্বমুখী গতি"):(english?"Bearish momentum":"নিম্নমুখী গতি"),m>sg?"good":"bad");
+  setStatus("emaStatus",a20>a50?(english?"EMA20 above EMA50":"EMA20, EMA50-এর উপরে"):(english?"EMA20 below EMA50":"EMA20, EMA50-এর নিচে"),a20>a50?"good":"bad");
+  setStatus("trend",price>a200?(english?"Above EMA200":"EMA200-এর উপরে"):(english?"Below EMA200":"EMA200-এর নিচে"),price>a200?"good":"bad");
+  setStatus("atrStatus",english?"Volatility measure":"দামের ওঠানামার পরিমাপ","neutral");
+
+  const score=(price>a20?1:-1)+(price>a50?1:-1)+(price>a200?1:-1)+(m>sg?1:-1)+(rv>50?1:-1);
+  const direction=score>=3?"bull":score<=-3?"bear":"neutral";
+  document.getElementById("score").textContent=score+"/5";
+  document.getElementById("scoreLabel").textContent=english?"Technical Score":"টেকনিক্যাল স্কোর";
+
+  let bn,en,bnDirection,enDirection;
+  if(direction==="bull"){
+   bn="একাধিক ইন্ডিকেটর ঊর্ধ্বমুখী প্রবণতার ইঙ্গিত দিচ্ছে। তবে পরবর্তী ক্যান্ডেলে বিপরীত পরিবর্তন হতে পারে।";
+   en="Multiple indicators suggest an upward trend. A reversal may still occur.";
+   bnDirection="Bullish প্রবণতা";enDirection="Bullish trend";
+  }else if(direction==="bear"){
+   bn="একাধিক ইন্ডিকেটর নিম্নমুখী প্রবণতার ইঙ্গিত দিচ্ছে। তবে এটি নিশ্চিত পতনের পূর্বাভাস নয়।";
+   en="Multiple indicators suggest a downward trend. This does not guarantee a decline.";
+   bnDirection="Bearish প্রবণতা";enDirection="Bearish trend";
+  }else{
+   bn="ইন্ডিকেটরগুলো মিশ্র সংকেত দিচ্ছে। আপাতত পরিষ্কার দিক নির্ধারণ করা যাচ্ছে না।";
+   en="Indicators are mixed. No clear direction is established.";
+   bnDirection="Neutral / মিশ্র";enDirection="Neutral / Mixed";
+  }
+
+  const recentHigh=high.slice(-50),recentLow=low.slice(-50);
+  document.getElementById("support").textContent="$"+fmt(Math.min(...recentLow));
+  document.getElementById("resistance").textContent="$"+fmt(Math.max(...recentHigh));
+
+  window.lastAnalysis={bn,en,bnDirection,enDirection};
+  showAnalysis(window.lastAnalysis);
+  setStatus("direction",english?enDirection:bnDirection,direction==="bull"?"good":direction==="bear"?"bad":"neutral");
+
+ }catch(error){
+  priceEl.textContent=english?"Data unavailable":"ডেটা পাওয়া যায়নি";
+  document.getElementById("updated").textContent=error.message;
+  document.getElementById("analysis").textContent=english?"Could not retrieve reliable market data. Try again later. No estimated values are displayed.":"নির্ভরযোগ্য মার্কেট ডেটা পাওয়া যায়নি। পরে আবার চেষ্টা করো। কোনো অনুমাননির্ভর মান দেখানো হচ্ছে না।";
+  document.getElementById("score").textContent="--";
+ }
+}
+
+loadData();
+</script>
+</body>
+</html>
